@@ -1,0 +1,31 @@
+{
+  "baseUrl": "https://osman-hadzic.com",
+  "author": "Osman Hadžić",
+  "home": {
+    "title": "Osman Hadžić | .NET & IoT Software Developer",
+    "description": "Osman Hadžić (Osman Hadzic) is a software developer from Tuzla, Bosnia and Herzegovina, working with .NET, C#, React and IoT."
+  },
+  "blog": {
+    "title": "Blog | Osman Hadžić",
+    "description": "Practical articles by Osman Hadžić on .NET, APIs, IoT and software security, with working code examples."
+  },
+  "person": {
+    "@type": "Person",
+    "@id": "https://osman-hadzic.com/#person",
+    "name": "Osman Hadžić",
+    "alternateName": "Osman Hadzic",
+    "url": "https://osman-hadzic.com/",
+    "image": "https://osman-hadzic.com/images/myProfile.jpeg",
+    "jobTitle": "Software Developer",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Tuzla",
+      "addressCountry": "BA"
+    },
+    "knowsAbout": [".NET", "C#", "Internet of Things", "React", "PostgreSQL"],
+    "sameAs": [
+      "https://github.com/osmanhadzic",
+      "https://www.linkedin.com/in/osman-hadzic-6b595a131/"
+    ]
+  }
+}

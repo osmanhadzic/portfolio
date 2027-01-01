@@ -26,6 +26,7 @@ export interface BlogPost {
   slug: string;
   title: string;
   date: string;
+  description: string;
   content: string;
   canonical?: string;
 }
@@ -44,6 +45,13 @@ const loadersBySlug: Record<string, MarkdownImport> = Object.fromEntries(
   }),
 );
 
+const postsBySlug = new Map<string, BlogPost>();
+let allPosts: BlogPost[] | null = null;
+
+/** Already loaded posts, for rendering without a loading state. */
+export const getCachedPost = (slug: string) => postsBySlug.get(slug) ?? null;
+export const getCachedPosts = () => allPosts ?? [];
+
 async function parsePost(slug: string, raw: string): Promise<BlogPost> {
   const matter = await getMatter();
   const parsed = matter(raw);
@@ -54,6 +62,10 @@ async function parsePost(slug: string, raw: string): Promise<BlogPost> {
       : "Untitled";
   const date =
     typeof parsed.data["date"] === "string" ? parsed.data["date"] : "No date";
+  const description =
+    typeof parsed.data["description"] === "string"
+      ? parsed.data["description"]
+      : title;
   const canonical =
     typeof parsed.data["canonical"] === "string"
       ? parsed.data["canonical"]
@@ -63,7 +75,9 @@ async function parsePost(slug: string, raw: string): Promise<BlogPost> {
     slug,
     title,
     date,
-    content: parsed.content,
+    description,
+    // The page already shows the title as its <h1>.
+    content: parsed.content.replace(/^\s*# .*\r?\n/, ""),
     canonical,
   };
 }
@@ -76,13 +90,19 @@ export async function loadAllPosts(): Promise<BlogPost[]> {
     }),
   );
 
-  return loadedPosts;
+  // Newest first; dates are ISO strings.
+  allPosts = loadedPosts.sort((a, b) => b.date.localeCompare(a.date));
+  return allPosts;
 }
 
 export async function loadPostBySlug(slug: string): Promise<BlogPost | null> {
+  const cached = postsBySlug.get(slug);
+  if (cached) return cached;
+
   const loader = loadersBySlug[slug];
   if (!loader) return null;
 
-  const raw = await loader();
-  return parsePost(slug, raw);
+  const post = await parsePost(slug, await loader());
+  postsBySlug.set(slug, post);
+  return post;
 }

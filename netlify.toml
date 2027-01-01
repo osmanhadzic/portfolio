@@ -2,14 +2,21 @@
   command = "npm run build"
   publish = "dist"
 
+# Renamed posts
 [[redirects]]
-  from = "/blog"
-  to = "/index.html"
-  status = 200
+  from = "/blog/hello-word"
+  to = "/blog/hello-world"
+  status = 301
 
 [[redirects]]
-  from = "/blog/*"
-  to = "/index.html"
+  from = "/blog/securtybidge"
+  to = "/blog/belgium-pulled-the-plug"
+  status = 301
+
+# Posts are prerendered as dist/blog/<slug>.html, so unknown URLs get a real 404.
+[[redirects]]
+  from = "/blog"
+  to = "/blog.html"
   status = 200
 
 [[headers]]
@@ -17,7 +24,7 @@
   [headers.values]
     # Best-effort hints to search/indexing agents.
     # (Does not stop scraping; compliant bots may respect it.)
-    X-Robots-Tag = "noai, noimageai, nosnippet"
+    X-Robots-Tag = "noai, noimageai"
 
     # Basic hardening headers (generally safe for static sites).
     X-Content-Type-Options = "nosniff"

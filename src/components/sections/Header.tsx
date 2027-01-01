@@ -4,7 +4,6 @@ import clsx from "clsx";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@iconify/react/dist/offline";
 import { ThemeContext, ThemeContextInterface } from "@/contexts";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 
 const Header = () => {
@@ -56,30 +55,6 @@ const Header = () => {
 
   return (
     <>
-      <div>
-        <Helmet>
-          <title>Osman Hadzic — Software engineer (California / Remote)</title>
-          <meta name="description" content="Osman Hadzic — Software engineer available for California-based and remote roles. View portfolio, projects, and resume." />
-          <meta name="keywords" content=".NET developer, frontend engineer, React, TypeScript, California, remote" />
-          <meta
-            name="google-site-verification"
-            content="LafaBU9N3x5nwtSOc2vnA3on_V776QQIF6zzRRVyNPw"
-          />
-          <script type="application/ld+json">{JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Person",
-            name: "Osman Hadzic",
-            url: "https://osman-hadzic.com/",
-            jobTitle: "Software engineer",
-            description: "Frontend engineer available for California-based and remote roles. Skills: .NET, React, TypeScript.",
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "California",
-              addressRegion: "CA",
-            },
-          })}</script>
-        </Helmet>
-      </div>
       <header className="h-[650px] w-[100%] bg-yellow dark:bg-[#494949]">
         <div className="flex h-full flex-col items-center justify-center gap-5">
           <div>

@@ -1,6 +1,7 @@
 ---
 title: "HTTP QUERY: The Missing Method Between GET and POST"
 date: "2026-12-26"
+description: "What the HTTP QUERY method from RFC 10008 does, how it compares to GET and POST, and how to use it in ASP.NET Core, Go and JavaScript."
 ---
 
 # HTTP QUERY: The Missing Method Between GET and POST

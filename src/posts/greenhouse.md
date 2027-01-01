@@ -1,6 +1,7 @@
 ---
 title: "Fuzzy Logic in the Greenhouse: Teaching IoT Rules to Think in Shades of Gray"
 date: "2026-10-14"
+description: "How a small fuzzy logic engine in Go replaces on/off thresholds in AgroNode, an ESP32-based greenhouse platform."
 ---
 
 # Fuzzy Logic in the Greenhouse 🌱
