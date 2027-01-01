@@ -4,6 +4,7 @@ import GithubLink from "@/components/sections/GithubLink";
 import BlogLink from "@/components/sections/BlogLink";
 import Header from "@/components/sections/Header";
 import AboutMe from "@/components/sections/AboutMe";
+import Projects from "@/components/sections/Projects";
 import Seo from "@/seo/Seo";
 import site from "@/seo/site.json";
 
@@ -24,6 +25,7 @@ export default function HomePage() {
       <BlogLink />
       <Header />
       <AboutMe />
+      <Projects />
       <LazyOnVisible placeholder={<div style={{ minHeight: 300 }} />}>
         <Suspense fallback={null}>
           <Resume />

@@ -23,28 +23,45 @@
     "tech_stacks": ["devicon:csharp", "devicon:react", "devicon:postgresql"]
   },
   "projects": {
-    "title": "projects",
+    "title": "Projects",
+    "labels": {
+      "audience": "For",
+      "role": "Role",
+      "stage": "Stage",
+      "technologies": "Technologies"
+    },
     "projects": [
       {
-        "title": "EMIS",
-        "startDate": "2020",
-        "description": "",
-        "images": [""],
-        "url": "https://github.com",
+        "title": "AgroNode",
+        "description": "Open-source IoT platform for monitoring greenhouses and farms. ESP32 devices send sensor readings over MQTT to a Go backend, and a React dashboard shows them live. Fuzzy logic rules can trigger actions on other devices.",
+        "audience": "Growers and developers who want to monitor and automate a greenhouse",
+        "role": "Creator: firmware, backend, frontend and MCP server",
+        "stage": "In active development",
         "technologies": [
-          {
-            "class": "mdi:vuejs",
-            "name": "Angular"
-          },
-          {
-            "class": "teenyicons:typescript-outline",
-            "name": "TypeScript"
-          },
-          {
-            "class": "devicon:csharp",
-            "name": "C#"
-          }
-        ]
+          "Go",
+          "React",
+          "TypeScript",
+          "ESP32",
+          "MQTT",
+          "PostgreSQL",
+          "TimescaleDB",
+          ".NET",
+          "Docker"
+        ],
+        "url": "https://github.com/AgroNode/agronode",
+        "article": {
+          "title": "Article about fuzzy logic",
+          "url": "/blog/greenhouse"
+        }
+      },
+      {
+        "title": "LogSeeker",
+        "description": "Command-line tool that parses log files, counts entries by level, and filters them by level or date range. It supports four standard formats and custom regex patterns.",
+        "audience": "Developers and system administrators",
+        "role": "Creator",
+        "stage": "Alpha",
+        "technologies": ["Go", "Cobra"],
+        "url": "https://github.com/osmanhadzic/LogSeeker"
       }
     ]
   },

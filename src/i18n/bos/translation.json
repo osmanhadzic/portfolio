@@ -23,28 +23,45 @@
     "tech_stacks": ["devicon:csharp", "devicon:react", "devicon:postgresql"]
   },
   "projects": {
-    "title": "projects",
+    "title": "Projekti",
+    "labels": {
+      "audience": "Kome služi",
+      "role": "Uloga",
+      "stage": "Faza",
+      "technologies": "Tehnologije"
+    },
     "projects": [
       {
-        "title": "EMIS",
-        "startDate": "2020",
-        "description": "",
-        "images": [""],
-        "url": "https://github.com",
+        "title": "AgroNode",
+        "description": "IoT platforma otvorenog koda za praćenje plastenika i farmi. ESP32 uređaji šalju očitanja senzora preko MQTT-a na Go backend, a React dashboard ih prikazuje uživo. Pravila fuzzy logike mogu pokrenuti akcije na drugim uređajima.",
+        "audience": "Uzgajivačima i developerima koji žele pratiti i automatizovati plastenik",
+        "role": "Autor: firmware, backend, frontend i MCP server",
+        "stage": "U aktivnom razvoju",
         "technologies": [
-          {
-            "class": "mdi:angular",
-            "name": "Angular"
-          },
-          {
-            "class": "teenyicons:typescript-outline",
-            "name": "TypeScript"
-          },
-          {
-            "class": "devicon:csharp",
-            "name": "C#"
-          }
-        ]
+          "Go",
+          "React",
+          "TypeScript",
+          "ESP32",
+          "MQTT",
+          "PostgreSQL",
+          "TimescaleDB",
+          ".NET",
+          "Docker"
+        ],
+        "url": "https://github.com/AgroNode/agronode",
+        "article": {
+          "title": "Članak o fuzzy logici",
+          "url": "/blog/greenhouse"
+        }
+      },
+      {
+        "title": "LogSeeker",
+        "description": "Alat za komandnu liniju koji čita log fajlove, broji zapise po nivou i filtrira ih po nivou ili periodu. Podržava četiri standardna formata i vlastite regex obrasce.",
+        "audience": "Developerima i sistem administratorima",
+        "role": "Autor",
+        "stage": "Alfa verzija",
+        "technologies": ["Go", "Cobra"],
+        "url": "https://github.com/osmanhadzic/LogSeeker"
       }
     ]
   },
