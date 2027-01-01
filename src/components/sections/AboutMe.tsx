@@ -9,14 +9,14 @@ const AboutMe = () => {
   const profileAlt = "Osman Hadžić";
 
   return (
-    <section className="bg-gray-800 dark:bg-gray-900 relative py-5 md:py-10">
-      <h2 className="text-gray-100 dark:text-gray-200 text-center text-xl font-medium uppercase tracking-widest">
+    <section className="relative py-5 dark:bg-gray-dark dark:text-white md:py-10">
+      <h2 className="text-center text-xl font-medium uppercase tracking-widest">
         {t("about_me.title")}
       </h2>
 
       <div className="flex flex-col items-center justify-center gap-10 px-10 pb-10 md:flex-row md:pb-0">
         <div className="text-center md:w-1/3">
-          <div className="bg-gray-100 dark:bg-gray-800 mb-[30px] mt-[55px] inline-block p-4 pb-10 shadow-card">
+          <div className="mb-[30px] mt-[55px] inline-block p-4 pb-10 shadow-card dark:bg-[#494949]">
             <picture>
               <source
                 type="image/webp"
@@ -52,14 +52,14 @@ const AboutMe = () => {
           </div>
         </div>
         <div className="md:w-2/3">
-          <div className="border-gray-600 dark:border-gray-700 rounded-sm border">
-            <div className="border-gray-600 dark:border-gray-700 bg-gray-200 dark:bg-gray-800 flex items-center gap-3 border-b px-3 py-2">
-              <Icon icon="emojione:red-circle" width={10} />
+          <div className="rounded-sm border">
+            <div className="flex items-center gap-3 border-b px-3 py-2 dark:bg-[#494949]">
+              <Icon icon="twemoji:red-circle" width={10} />
               <Icon icon="twemoji:yellow-circle" width={10} />
               <Icon icon="twemoji:green-circle" width={10} />
             </div>
             <div
-              className="text-gray-800 dark:text-gray-300 p-3 text-justify"
+              className="p-3 text-justify"
               style={{
                 height: "auto",
                 fontSize: "132%",
@@ -67,12 +67,12 @@ const AboutMe = () => {
               }}
             >
               <br />
-              <span className="dark:text-gray-300 font-mono text-xl font-medium">
+              <span className="font-mono text-xl font-medium">
                 {t("about_me.greeting")}{" "}
               </span>
               <br />
               <br />
-              <p className="dark:text-gray-300 text-sl font-small font-mono whitespace-pre-line">
+              <p className="text-sl font-small font-mono whitespace-pre-line">
                 {t("about_me.content")}
               </p>
             </div>
