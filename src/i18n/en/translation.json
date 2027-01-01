@@ -115,7 +115,7 @@
     "experiences": [
       {
         "company": "Seco BH d.o.o",
-        "title": "Software Developer",
+        "title": "Software Engineer",
         "years": "02.2022 - present",
         "mainTech": ".NET,C#,React",
         "mainTechIcon": "devicon:csharp",
@@ -132,9 +132,9 @@
       },
       {
         "company": "Orbicode d.o.o",
-        "title": "Full stack developer",
-        "years": "10.2020 - 02.2022",
-        "mainTech": "devicon:csharp",
+        "title": "Full Stack Developer (.NET)",
+        "years": "12.2020 - 02.2022",
+        "mainTech": "C#/.NET, Vue.js",
         "mainTechIcon": "devicon:csharp",
         "technologies": ["Dotnet", "C#", "Vue.js", "JavaScript"],
         "location": "Sarajevo, Bosnia and Herzegovina",

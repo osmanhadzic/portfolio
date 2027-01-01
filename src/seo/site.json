@@ -9,6 +9,10 @@
     "title": "Blog | Osman Hadžić",
     "description": "Practical articles by Osman Hadžić on .NET, APIs, IoT and software security, with working code examples."
   },
+  "resume": {
+    "title": "Resume | Osman Hadžić, .NET & IoT Software Developer",
+    "description": "Resume of Osman Hadžić, a backend and distributed systems engineer with 6+ years of experience building .NET and IoT systems."
+  },
   "person": {
     "@type": "Person",
     "@id": "https://osman-hadzic.com/#person",

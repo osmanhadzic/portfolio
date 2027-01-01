@@ -1,0 +1,134 @@
+{
+  "pdf": "/Osman-Hadzic-CV.pdf",
+  "name": "Osman Hadžić",
+  "location": "Bosnia and Herzegovina (Open to US Relocation / Visa Sponsorship)",
+  "links": [
+    {
+      "label": "dev.osman.ha@gmail.com",
+      "url": "mailto:dev.osman.ha@gmail.com"
+    },
+    {
+      "label": "osman-hadzic.com",
+      "url": "https://osman-hadzic.com"
+    },
+    {
+      "label": "linkedin.com/in/osman-hadzic-6b595a131",
+      "url": "https://www.linkedin.com/in/osman-hadzic-6b595a131/"
+    },
+    {
+      "label": "github.com/osmanhadzic",
+      "url": "https://github.com/osmanhadzic"
+    }
+  ],
+  "summary": "Backend and Distributed Systems Engineer with 6+ years of experience building scalable .NET and IoT systems. Specialized in event-driven architectures, MQTT-based communication, real-time telemetry processing, and containerized deployments using Docker.",
+  "sections": [
+    {
+      "title": "Experience",
+      "items": [
+        {
+          "title": "Seco BH",
+          "subtitle": "Software Engineer",
+          "period": "Feb 2022 – Present",
+          "note": "Tuzla, Bosnia and Herzegovina",
+          "points": [
+            "Architected and developed a production-grade C#/.NET IoT Device SDK enabling secure provisioning and bidirectional MQTT communication.",
+            "Designed distributed backend services for real-time telemetry ingestion using event-driven architecture (RabbitMQ, VerneMQ).",
+            "Built scalable, high-availability components supporting horizontal scaling and increasing device load.",
+            "Developed a Qt/QML industrial HMI application from scratch for real-time machine monitoring and telemetry visualization.",
+            "Mentored interns and junior engineers on backend architecture, distributed systems, and clean code practices."
+          ]
+        },
+        {
+          "title": "Orbicode",
+          "subtitle": "Full Stack Developer (.NET)",
+          "period": "Dec 2020 – Feb 2022",
+          "note": "Sarajevo, Bosnia and Herzegovina",
+          "points": [
+            "Developed backend services using C#/.NET and MS SQL Server for an education management platform adopted by 20+ public high schools.",
+            "Designed RESTful APIs and database schemas supporting multi-role access control and concurrent users.",
+            "Built frontend components using Vue.js and collaborated closely with backend systems to improve performance and maintainability."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Education",
+      "items": [
+        {
+          "title": "International Burch University (IBU)",
+          "subtitle": "M.Sc. Software Engineering",
+          "period": "2026 – Present",
+          "note": "Sarajevo, Bosnia and Herzegovina",
+          "points": []
+        },
+        {
+          "title": "B.Sc. Electrical Engineering",
+          "subtitle": "University of Tuzla",
+          "period": "2015 – 2019",
+          "note": "Bosnia and Herzegovina",
+          "points": []
+        },
+        {
+          "title": "Java Developer Program",
+          "subtitle": "IT Academy",
+          "period": "2019 – 2020",
+          "note": "Sarajevo, Bosnia and Herzegovina",
+          "points": []
+        }
+      ]
+    },
+    {
+      "title": "Projects",
+      "items": [
+        {
+          "title": "AgroNode",
+          "url": "https://github.com/AgroNode/agronode",
+          "subtitle": "Open-Source Greenhouse IoT Platform",
+          "period": "",
+          "note": "Go, React, TypeScript, C#/.NET, ESP32, MQTT, TimescaleDB",
+          "points": [
+            "Created the platform end to end: device firmware, Go backend, React dashboard, and .NET MCP server.",
+            "Built the telemetry pipeline from ESP32 devices over MQTT to TimescaleDB storage and live WebSocket updates.",
+            "Developed a fuzzy logic engine in Go that triggers actions from sensor readings."
+          ]
+        },
+        {
+          "title": "LogSeeker",
+          "url": "https://github.com/osmanhadzic/LogSeeker",
+          "subtitle": "Log Analysis Command-Line Tool",
+          "period": "",
+          "note": "Go, Cobra",
+          "points": [
+            "Built a CLI that parses four log formats and custom regex patterns, with filtering by level and date range."
+          ]
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "title": "Languages",
+      "text": "C#, Go, TypeScript, JavaScript, SQL, Elixir, C++, Python"
+    },
+    {
+      "title": "Backend",
+      "text": ".NET, REST APIs, Distributed Systems, Microservices"
+    },
+    {
+      "title": "Frontend",
+      "text": "React, Vue.js, Qt/QML"
+    },
+    {
+      "title": "Messaging",
+      "text": "MQTT, RabbitMQ, VerneMQ"
+    },
+    {
+      "title": "Databases",
+      "text": "PostgreSQL, TimescaleDB, MS SQL Server, SQLite"
+    },
+    {
+      "title": "DevOps",
+      "text": "Docker, CI/CD, Git"
+    }
+  ]
+}
