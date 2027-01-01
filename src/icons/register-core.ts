@@ -12,6 +12,11 @@ import sunWithFace from "@iconify/icons-noto-v1/sun-with-face";
 import flagForFlagUnitedKingdom from "@iconify/icons-twemoji/flag-for-flag-united-kingdom";
 import flagForFlagBosniaAndHerzegovina from "@iconify/icons-twemoji/flag-for-flag-bosnia-and-herzegovina";
 
+// AboutMe window buttons
+import redCircle from "@iconify/icons-twemoji/red-circle";
+import yellowCircle from "@iconify/icons-twemoji/yellow-circle";
+import greenCircle from "@iconify/icons-twemoji/green-circle";
+
 // AboutMe tech stack icons (AboutMe renders early)
 import csharpDevicon from "@iconify/icons-devicon/csharp";
 import reactDevicon from "@iconify/icons-devicon/react";
@@ -28,6 +33,10 @@ addIcon(
   "twemoji:flag-for-flag-bosnia-and-herzegovina",
   flagForFlagBosniaAndHerzegovina,
 );
+
+addIcon("twemoji:red-circle", redCircle);
+addIcon("twemoji:yellow-circle", yellowCircle);
+addIcon("twemoji:green-circle", greenCircle);
 
 addIcon("devicon:csharp", csharpDevicon);
 addIcon("devicon:react", reactDevicon);
