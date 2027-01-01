@@ -15,6 +15,7 @@ const readJson = async (file) =>
   JSON.parse(await readFile(path.join(root, file), "utf8"));
 
 const site = await readJson("src/seo/site.json");
+const resume = await readJson("src/seo/resume.json");
 const text = await readJson("src/i18n/en/translation.json");
 const template = await readFile(path.join(dist, "index.html"), "utf8");
 
@@ -100,6 +101,7 @@ const homeBody = () =>
       h("h1", { className: "text-4xl font-bold" }, text.basic_info.name),
       h("p", { className: "text-2xl" }, text.basic_info.titles[0]),
       h("a", { href: "/blog" }, "Blog"),
+      h("a", { href: "/resume" }, "Resume"),
       ...text.basic_info.socials.map(({ title, url }) =>
         h("a", { key: url, href: url }, title),
       ),
@@ -200,8 +202,76 @@ const postBody = (post) =>
     ),
   );
 
+const resumeBody = () =>
+  h(
+    "div",
+    { className: pageClass },
+    h(
+      "div",
+      { className: "mx-auto w-full max-w-5xl" },
+      h("a", { href: "/" }, "Home"),
+      " ",
+      h("a", { href: resume.pdf }, "Download PDF"),
+      h(
+        "article",
+        { className: cardClass },
+        h(
+          "h1",
+          { className: "mb-2 text-3xl font-bold text-gray-dark" },
+          resume.name,
+        ),
+        h("p", null, resume.location),
+        h(
+          "ul",
+          null,
+          ...resume.links.map(({ label, url }) =>
+            h("li", { key: url }, h("a", { href: url }, label)),
+          ),
+        ),
+        h("h2", null, "Professional Summary"),
+        h("p", null, resume.summary),
+        ...resume.sections.flatMap((section) => [
+          h("h2", { key: section.title }, section.title),
+          ...section.items.map((item) =>
+            h(
+              "section",
+              { key: item.title },
+              h(
+                "h3",
+                null,
+                item.url ? h("a", { href: item.url }, item.title) : item.title,
+              ),
+              h(
+                "p",
+                null,
+                [item.subtitle, item.period, item.note]
+                  .filter(Boolean)
+                  .join(" | "),
+              ),
+              item.points.length > 0 &&
+                h(
+                  "ul",
+                  null,
+                  ...item.points.map((point) => h("li", { key: point }, point)),
+                ),
+            ),
+          ),
+        ]),
+        h("h2", null, "Technical Skills"),
+        h(
+          "ul",
+          null,
+          ...resume.skills.map((skill) =>
+            h("li", { key: skill.title }, `${skill.title}: ${skill.text}`),
+          ),
+        ),
+      ),
+    ),
+  );
+
 const posts = await loadPosts();
 const homeUrl = `${site.baseUrl}/`;
+const resumeUrl = `${site.baseUrl}/resume`;
 const blogUrl = `${site.baseUrl}/blog`;
 const author = {
   "@type": "Person",
@@ -237,6 +307,19 @@ const pages = [
     lastmod: posts[0]?.updated ?? posts[0]?.date,
     jsonLd: { "@type": "Blog", name: site.blog.title, url: blogUrl, author },
     body: blogBody(posts),
+  },
+  {
+    file: "resume.html",
+    url: resumeUrl,
+    ...site.resume,
+    type: "website",
+    jsonLd: {
+      "@type": "ProfilePage",
+      url: resumeUrl,
+      name: site.resume.title,
+      mainEntity: site.person,
+    },
+    body: resumeBody(),
   },
   ...posts.map((post) => {
     const ownUrl = `${blogUrl}/${post.slug}`;

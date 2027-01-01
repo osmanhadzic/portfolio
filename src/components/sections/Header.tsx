@@ -95,13 +95,10 @@ const Header = () => {
           </Link>
 
           <a
-            href="https://drive.google.com/file/d/1Wff-7_tu1aBzwEF89TTf8xUQta47oD09/view?usp=sharing"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/resume"
             className="inline-flex items-center gap-2 rounded border border-gray-dark px-6 py-2 text-gray-dark shadow-card hover:shadow-card-hover dark:border-white dark:text-white"
-            aria-label="Open resume in new tab"
+            aria-label="Open resume"
           >
-            <Icon icon="mdi:download" className="text-[20px]" />
             <span className="font-medium">Resume</span>
           </a>
 
