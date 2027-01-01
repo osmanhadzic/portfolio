@@ -72,7 +72,7 @@ const AboutMe = () => {
               </span>
               <br />
               <br />
-              <p className="dark:text-gray-300 text-sl font-small font-mono">
+              <p className="dark:text-gray-300 text-sl font-small font-mono whitespace-pre-line">
                 {t("about_me.content")}
               </p>
             </div>
