@@ -1,6 +1,23 @@
 import { useState, useEffect, useMemo } from "react";
 import { ThemeContext } from "../contexts";
 
+// Storage can be blocked by the browser; the theme then just isn't remembered.
+const readStoredTheme = () => {
+  try {
+    return localStorage.getItem("theme");
+  } catch {
+    return null;
+  }
+};
+
+const storeTheme = (theme: string) => {
+  try {
+    localStorage.setItem("theme", theme);
+  } catch {
+    // ignore
+  }
+};
+
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const [darkTheme, setDarkTheme] = useState<boolean>(false);
 
@@ -8,7 +25,7 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
     setDarkTheme((curr) => !curr);
   };
 
-  const currentTheme = useMemo(() => localStorage.getItem("theme"), []);
+  const currentTheme = useMemo(() => readStoredTheme(), []);
 
   useEffect(() => {
     if (!currentTheme) {
@@ -24,7 +41,7 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   }, [currentTheme]);
 
   useEffect(() => {
-    localStorage.setItem("theme", darkTheme ? "dark" : "light");
+    storeTheme(darkTheme ? "dark" : "light");
     document.body.className = darkTheme ? "dark" : "light";
   }, [darkTheme]);
 

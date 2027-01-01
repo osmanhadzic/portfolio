@@ -149,32 +149,43 @@
     </dialog>
 
     <script>
-      // Check if cookies have already been accepted
-      if (!localStorage.getItem("cookiesAccepted")) {
-        const dialog = document.getElementById("cookie-consent-dialog");
-        dialog.showModal(); // Show the dialog box
-      }
+      (function () {
+        var dialog = document.getElementById("cookie-consent-dialog");
 
-      // Handle the "Accept" button click
-      document
-        .getElementById("accept-dialog")
-        .addEventListener("click", function () {
-          localStorage.setItem("cookiesAccepted", "true");
-          if (typeof window.__loadAnalytics === "function") {
-            window.__loadAnalytics();
+        // "true" = accepted, "false" = declined, null = not asked yet.
+        // Without storage the choice can't be saved, so Analytics stays off
+        // and there is nothing to ask.
+        function saveChoice(value) {
+          try {
+            localStorage.setItem("cookiesAccepted", value);
+            return true;
+          } catch (e) {
+            return false;
           }
-          document.getElementById("cookie-consent-dialog").close(); // Close the dialog box
-        });
+        }
 
-      // Handle the "Decline" button click
-      document
-        .getElementById("decline-dialog")
-        .addEventListener("click", function () {
-          alert(
-            "You have declined cookies. Some features may not work as expected.",
-          );
-          document.getElementById("cookie-consent-dialog").close(); // Close the dialog box
-        });
+        document
+          .getElementById("accept-dialog")
+          .addEventListener("click", function () {
+            if (saveChoice("true")) window.__loadAnalytics();
+            dialog.close();
+          });
+
+        document
+          .getElementById("decline-dialog")
+          .addEventListener("click", function () {
+            saveChoice("false");
+            dialog.close();
+          });
+
+        try {
+          if (localStorage.getItem("cookiesAccepted") === null) {
+            dialog.showModal();
+          }
+        } catch (e) {
+          // Storage is blocked: don't ask, Analytics stays off.
+        }
+      })();
     </script>
   </body>
 </html>
