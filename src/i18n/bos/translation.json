@@ -18,7 +18,7 @@
   "about_me": {
     "title": "o meni",
     "greeting": "Zdravo :)",
-    "content": "👋 Ja sam Osman Hadžić, softverski developer koji voli da se igra sa .NET i IoT. Moglo bi se reći da imam talent za pretvaranje kafe u kod—iako ponekad izgleda kao da više prosipam kafu po tastaturi nego što zapravo kodiram!\n\nTokom godina, radio sam na raznim projektima, a najviše uživam u izazovima stvaranja efikasnih i inovativnih rješenja. Baš kao što Linus Torvalds vjeruje u snagu zajednice, i ja vjerujem da najbolje ideje dolaze iz saradnje (uz malo prijateljske rasprave).\n\nMoj fokus je na razvoju softvera, i trudim se da postignem jednostavnost i jasnoću u svom kodu—naposlijetku, niko ne želi da dešifruje hijeroglife u 2 ujutro! Kada nisam zauzet kodiranjem, volim učiti i dijeliti znanje. Smatram se prijateljskim developerom, uvijek spremnim da pomognem (ili dam savjet za debagovanje).\n\nDakle, ako imaš zanimljiv projekat ili samo želiš popričati o tehnologiji (ili kafi), slobodno se javi!\n",
+    "content": "Ja sam Osman Hadžić, softverski developer iz Tuzle. Radim sa .NET-om, C#-om i Reactom, uglavnom na IoT i web projektima.\n\nGradim i AgroNode, IoT platformu otvorenog koda za plastenike, i LogSeeker, alat za analizu log fajlova. Na blogu pišem o .NET-u, API-jima, IoT-u i sigurnosti softvera.\n\nVolim jednostavan i jasan kod, jer niko ne želi dešifrovati hijeroglife u 2 ujutro. Kafu pretvaram u kod, mada dio završi na tastaturi. Ako imaš zanimljiv projekat ili samo želiš popričati o tehnologiji, javi se!",
     "image": "myProfile.jpeg",
     "tech_stacks": ["devicon:csharp", "devicon:react", "devicon:postgresql"]
   },
