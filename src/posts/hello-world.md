@@ -6,7 +6,7 @@ description: "Who I am and what this blog is about: .NET, IoT for agriculture, b
 
 # Hello World 🌍
 
-Hi! I'm **Osman Hadzić**, a passionate **Software Developer** with a strong focus on **.NET technologies**, **IoT solutions**, and **backend systems**.
+Hi! I'm **Osman Hadžić**, a passionate **Software Developer** with a strong focus on **.NET technologies**, **IoT solutions**, and **backend systems**.
 
 I enjoy building reliable, scalable applications — from client-server systems to REST APIs and IoT platforms. My background includes working with **C#**, **.NET Framework/Core**, **SQL databases**, **API integrations**, and **distributed systems**. Lately, I’ve been diving deeper into **cloud**, **containers**, and **AI-powered solutions**.
 
