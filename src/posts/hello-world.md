@@ -1,6 +1,7 @@
 ---
 title: "Hello World"
 date: "2025-10-23"
+description: "Who I am and what this blog is about: .NET, IoT for agriculture, backend systems and AI agents."
 ---
 
 # Hello World 🌍

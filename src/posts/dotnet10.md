@@ -1,6 +1,7 @@
 ---
 title: "What’s New in .NET 10"
 date: "2026-02-25"
+description: "An overview of .NET 10 LTS: performance, security, ASP.NET Core, C# 14, MAUI, EF Core 10 and tooling, and whether you should upgrade."
 ---
 
 # What’s New in .NET 10

@@ -1,37 +1,15 @@
 import { Icon } from "@iconify/react/dist/offline";
 import { useTranslation } from "react-i18next";
-import { HelmetProvider, Helmet } from "react-helmet-async";
 
 const AboutMe = () => {
   const { t } = useTranslation();
 
   const originalImageName = String(t("about_me.image"));
   const imageBaseName = originalImageName.replace(/\.[^/.]+$/, "");
-  const profileAlt = "Profile";
+  const profileAlt = "Osman Hadžić";
 
   return (
     <section className="bg-gray-800 dark:bg-gray-900 relative py-5 md:py-10">
-      <div>
-        <HelmetProvider>
-          <Helmet>
-            <title>OCode</title>
-            <meta
-              name="description"
-              content="Osman Hadzic is an experienced .NET developer based in the USA, specializing in ASP.NET Core, Entity Framework, and SQL Server. Discover high-quality .NET development services and solutions for your business."
-            />
-            <meta
-              name="keywords"
-              content=".NET developer USA, ASP.NET Core developer USA, Entity Framework developer USA, SQL Server developer USA, software development USA, backend developer USA, C# developer USA, Microsoft technologies USA"
-            />
-            <link rel="canonical" href="https://osman-hadzic.com/" />
-            <link rel="canonical" href="https://osman-hadzic.com/blog" />
-            <link
-              rel="canonical"
-              href="https://osman-hadzic.com/blog/hello-world"
-            />
-          </Helmet>
-        </HelmetProvider>
-      </div>
       <h2 className="text-gray-100 dark:text-gray-200 text-center text-xl font-medium uppercase tracking-widest">
         {t("about_me.title")}
       </h2>

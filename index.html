@@ -9,27 +9,13 @@
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/code-icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Osman Hadzic</title>
-    
-    <!-- Canonical for crawlers: set to the requested path before React hydrates -->
-    <script>
-      (function () {
-        try {
-          var base = "https://osman-hadzic.com";
-          var path = location.pathname || "/";
-          var href = base + (path === "/" ? "" : path.replace(/\/+$/, ""));
-          if (href === base) href = base + "/";
-          var existing = document.querySelector('link[rel="canonical"]');
-          if (existing) existing.parentNode.removeChild(existing);
-          var l = document.createElement("link");
-          l.rel = "canonical";
-          l.href = href;
-          document.head.appendChild(l);
-        } catch (e) {
-          // ignore
-        }
-      })();
-    </script>
+    <title>Osman Hadžić</title>
+    <meta property="og:site_name" content="Osman Hadžić" />
+    <meta property="og:image" content="https://osman-hadzic.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Title, description, canonical and page text are added per page by scripts/prerender.mjs -->
 
     <script>
       // Defer analytics until cookie consent to reduce unused JS and avoid bfcache blockers.

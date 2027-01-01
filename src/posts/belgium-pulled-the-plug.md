@@ -1,6 +1,7 @@
 ---
 title: "Belgium Pulled the Plug. Could Your Code Be Next?"
 date: "2026-10-21"
+description: "What Belgium's precautionary website shutdown over PHP vulnerabilities teaches developers about patching, dependencies and risk."
 ---
 
 # Belgium Pulled the Plug. Could Your Code Be Next?
