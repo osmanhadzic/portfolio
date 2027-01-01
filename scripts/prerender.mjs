@@ -112,6 +112,30 @@ const homeBody = () =>
         .trim()
         .split(/\n\n+/)
         .map((part) => h("p", { key: part }, part)),
+      h("h2", null, text.projects.title),
+      ...text.projects.projects.map((project) =>
+        h(
+          "div",
+          { key: project.title },
+          h("h3", null, project.title),
+          h("p", null, project.description),
+          ...["audience", "role", "stage"].map((key) =>
+            h("p", { key }, `${text.projects.labels[key]}: ${project[key]}`),
+          ),
+          h(
+            "p",
+            null,
+            `${text.projects.labels.technologies}: ${project.technologies.join(", ")}`,
+          ),
+          h("a", { href: project.url }, `${project.title} on GitHub`),
+          project.article &&
+            h(
+              "p",
+              null,
+              h("a", { href: project.article.url }, project.article.title),
+            ),
+        ),
+      ),
       h("h2", null, text.experience.title),
       ...text.experience.experiences.map((job) =>
         h(
