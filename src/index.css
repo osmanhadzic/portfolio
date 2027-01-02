@@ -1,3 +1,50 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --page: #e9d5a1;
+  --card: #ffffff;
+  --ink: #353239;
+  --soft: #5d5964;
+  --chip: #f4ead0;
+  --btn: #353239;
+  --btn-ink: #ffffff;
+}
+
+.dark {
+  --page: #353239;
+  --card: #232126;
+  --ink: #f4f1ea;
+  --soft: #c9c4bb;
+  --chip: #46424b;
+  --btn: #e9d5a1;
+  --btn-ink: #232126;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Keep focused elements above the cookie bar. */
+html:has(#cookie-consent:not([hidden])) {
+  scroll-padding-bottom: 160px;
+}
+
+.home :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+#cookie-consent :focus-visible {
+  outline: 3px solid #e9d5a1;
+  outline-offset: 3px;
+}
+
+/* English is the default until i18n sets data-ui-lang on <html>. */
+html[data-ui-lang="bos"] #cookie-consent [data-lang="en"],
+html:not([data-ui-lang="bos"]) #cookie-consent [data-lang="bos"] {
+  display: none;
+}

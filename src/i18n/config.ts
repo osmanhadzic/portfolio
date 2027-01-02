@@ -40,8 +40,13 @@ export const resources = {
   },
 } as const;
 
-export type ProjectType =
-  (typeof resources)["en"]["translation"]["projects"]["projects"][0];
+// The cookie bar in index.html shows its text in the same language.
+const setDocumentLanguage = (language: string) => {
+  if (typeof document !== "undefined") {
+    document.documentElement.dataset.uiLang = language;
+  }
+};
+i18next.on("languageChanged", setDocumentLanguage);
 
 i18next.use(initReactI18next).init({
   lng: getStoredLanguage() ?? getBrowserLanguage(),

@@ -17,7 +17,9 @@ export const ResumePage = lazyWithPreload(() => import("@/pages/ResumePage"));
 export async function preloadRoute(pathname: string): Promise<void> {
   const path = pathname.replace(/\/+$/, "");
 
-  if (path === "/blog") {
+  if (path === "") {
+    await loadAllPosts();
+  } else if (path === "/blog") {
     await Promise.all([BlogIndexPage.preload(), loadAllPosts()]);
   } else if (path === "/resume") {
     await ResumePage.preload();
