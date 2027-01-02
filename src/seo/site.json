@@ -1,6 +1,13 @@
 {
   "baseUrl": "https://osman-hadzic.com",
   "author": "Osman Hadžić",
+  "links": {
+    "email": "dev.osman.ha@gmail.com",
+    "github": "https://github.com/osmanhadzic",
+    "linkedin": "https://www.linkedin.com/in/osman-hadzic-6b595a131/",
+    "agronode": "https://github.com/AgroNode/agronode",
+    "logseeker": "https://github.com/osmanhadzic/LogSeeker"
+  },
   "home": {
     "title": "Osman Hadžić | .NET & IoT Software Developer",
     "description": "Osman Hadžić (Osman Hadzic) is a software developer from Tuzla, Bosnia and Herzegovina, working with .NET, C#, React and IoT."

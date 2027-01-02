@@ -8,6 +8,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { createServer } from "vite";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -16,7 +17,6 @@ const readJson = async (file) =>
 
 const site = await readJson("src/seo/site.json");
 const resume = await readJson("src/seo/resume.json");
-const text = await readJson("src/i18n/en/translation.json");
 const template = await readFile(path.join(dist, "index.html"), "utf8");
 
 const escapeHtml = (value) =>
@@ -88,70 +88,26 @@ function renderPage({ url, title, description, type, jsonLd, body }) {
 const pageClass = "min-h-screen bg-yellow px-4 py-10 sm:px-6 lg:px-8";
 const cardClass = "rounded-sm border border-gray-dark bg-white p-6 shadow-card";
 
-const homeBody = () =>
-  h(
-    "main",
-    null,
-    h(
-      "header",
-      {
-        className:
-          "flex h-[650px] flex-col items-center justify-center gap-5 bg-yellow text-gray-dark",
-      },
-      h("h1", { className: "text-4xl font-bold" }, text.basic_info.name),
-      h("p", { className: "text-2xl" }, text.basic_info.titles[0]),
-      h("a", { href: "/blog" }, "Blog"),
-      h("a", { href: "/resume" }, "Resume"),
-      ...text.basic_info.socials.map(({ title, url }) =>
-        h("a", { key: url, href: url }, title),
-      ),
-    ),
-    h(
-      "section",
-      { className: "px-10 py-10" },
-      h("h2", null, text.about_me.title),
-      ...text.about_me.content
-        .trim()
-        .split(/\n\n+/)
-        .map((part) => h("p", { key: part }, part)),
-      h("h2", null, text.projects.title),
-      ...text.projects.projects.map((project) =>
-        h(
-          "div",
-          { key: project.title },
-          h("h3", null, project.title),
-          h("p", null, project.description),
-          ...["audience", "role", "stage"].map((key) =>
-            h("p", { key }, `${text.projects.labels[key]}: ${project[key]}`),
-          ),
-          h(
-            "p",
-            null,
-            `${text.projects.labels.technologies}: ${project.technologies.join(", ")}`,
-          ),
-          h("a", { href: project.url }, `${project.title} on GitHub`),
-          project.article &&
-            h(
-              "p",
-              null,
-              h("a", { href: project.article.url }, project.article.title),
-            ),
-        ),
-      ),
-      h("h2", null, text.experience.title),
-      ...text.experience.experiences.map((job) =>
-        h(
-          "div",
-          { key: job.company },
-          h("h3", null, `${job.title}, ${job.company}`),
-          h("p", null, `${job.years}. ${job.description} ${job.location}`),
-          h("p", null, job.technologies.join(", ")),
-        ),
-      ),
-      h("h2", null, text.skills.title),
-      h("p", null, text.skills.icons.map(({ name }) => name).join(", ")),
-    ),
-  );
+// Render the real home page component, so its HTML always matches the site.
+async function homeBody() {
+  const vite = await createServer({
+    root,
+    appType: "custom",
+    logLevel: "error",
+    server: { middlewareMode: true, hmr: false, ws: false, watch: null },
+    // Its CommonJS build has no named exports in Node, so let Vite load the ESM one.
+    ssr: { noExternal: ["react-helmet-async"] },
+    optimizeDeps: { noDiscovery: true, include: [] },
+  });
+  try {
+    const { prerenderHome } = await vite.ssrLoadModule(
+      "/src/prerenderHome.tsx",
+    );
+    return await prerenderHome();
+  } finally {
+    await vite.close();
+  }
+}
 
 const blogBody = (posts) =>
   h(
@@ -297,7 +253,7 @@ const pages = [
         site.person,
       ],
     },
-    body: homeBody(),
+    body: await homeBody(),
   },
   {
     file: "blog.html",

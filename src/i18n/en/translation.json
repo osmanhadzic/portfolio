@@ -1,149 +1,116 @@
 {
-  "basic_info": {
-    "name": "Osman Hadžić",
-    "titles": ["Software developer"],
-    "socials": [
-      {
-        "title": "LinkedIn",
-        "icon": "mdi:linkedin",
-        "url": "https://www.linkedin.com/in/osman-hadzic-6b595a131/"
-      },
-      {
-        "title": "GitHub",
-        "icon": "mdi:github",
-        "url": "https://github.com/osmanhadzic"
-      }
-    ]
+  "nav": {
+    "label": "Main",
+    "projects": "Projects",
+    "experience": "Experience",
+    "blog": "Blog",
+    "contact": "Contact",
+    "language": "Language",
+    "theme": "Dark theme"
   },
-  "about_me": {
-    "title": "About me",
-    "greeting": "Hi :)",
-    "content": "I'm Osman Hadžić, a software developer from Tuzla, Bosnia and Herzegovina. I work with .NET, C# and React, mostly on IoT and web projects.\n\nI'm also building AgroNode, an open-source IoT platform for greenhouses, and LogSeeker, a tool for analyzing log files. On my blog I write about .NET, APIs, IoT and software security.\n\nI like simple, clear code, because nobody wants to decipher hieroglyphics at 2 a.m. I turn coffee into code, although some of it ends up on the keyboard. If you have an interesting project or just want to talk tech, get in touch!",
-    "image": "myProfile.jpeg",
-    "tech_stacks": ["devicon:csharp", "devicon:react", "devicon:postgresql"]
+  "hero": {
+    "role": ".NET & IoT Software Developer",
+    "pitch": "I build backend and IoT systems: device SDKs, MQTT messaging and real-time telemetry. 6+ years with C# and .NET.",
+    "open": "Open to US relocation and remote roles",
+    "resume": "View resume",
+    "contact": "Contact me",
+    "place": "Tuzla, Bosnia and Herzegovina"
   },
   "projects": {
     "title": "Projects",
-    "labels": {
-      "audience": "For",
-      "role": "Role",
-      "stage": "Stage",
-      "technologies": "Technologies"
-    },
-    "projects": [
-      {
-        "title": "AgroNode",
-        "description": "Open-source IoT platform for monitoring greenhouses and farms. ESP32 devices send sensor readings over MQTT to a Go backend, and a React dashboard shows them live. Fuzzy logic rules can trigger actions on other devices.",
-        "audience": "Growers and developers who want to monitor and automate a greenhouse",
-        "role": "Creator: firmware, backend, frontend and MCP server",
-        "stage": "In active development",
-        "technologies": [
-          "Go",
-          "React",
-          "TypeScript",
-          "ESP32",
-          "MQTT",
-          "PostgreSQL",
-          "TimescaleDB",
-          ".NET",
-          "Docker"
-        ],
-        "url": "https://github.com/AgroNode/agronode",
-        "article": {
-          "title": "Article about fuzzy logic",
-          "url": "/blog/greenhouse"
+    "my_role": "My role:",
+    "agronode": {
+      "description": "Open-source IoT platform for greenhouses. Sensor readings arrive live, and fuzzy logic rules can trigger actions on other devices.",
+      "path_label": "How data moves through AgroNode",
+      "path": [
+        {
+          "name": "ESP32",
+          "does": "reads sensors"
+        },
+        {
+          "name": "MQTT",
+          "does": "carries data"
+        },
+        {
+          "name": "Go",
+          "does": "applies rules"
+        },
+        {
+          "name": "Timescale",
+          "does": "stores history"
+        },
+        {
+          "name": "React",
+          "does": "shows it live"
         }
+      ],
+      "role": "creator, from firmware and backend to dashboard and MCP server.",
+      "article": "How the fuzzy logic works"
+    },
+    "logseeker": {
+      "description": "Command-line tool that parses log files and filters them by level or date range.",
+      "role": "creator. Written in Go."
+    }
+  },
+  "experience": {
+    "title": "Experience",
+    "jobs": [
+      {
+        "company": "Seco BH",
+        "title": "Software Engineer",
+        "years": "Feb 2022 – present, Tuzla",
+        "points": [
+          "Architected and developed a production-grade C#/.NET IoT Device SDK with secure provisioning and bidirectional MQTT communication.",
+          "Designed distributed backend services for real-time telemetry, using RabbitMQ and VerneMQ.",
+          "Developed a Qt/QML industrial HMI application from scratch for machine monitoring."
+        ]
       },
       {
-        "title": "LogSeeker",
-        "description": "Command-line tool that parses log files, counts entries by level, and filters them by level or date range. It supports four standard formats and custom regex patterns.",
-        "audience": "Developers and system administrators",
-        "role": "Creator",
-        "stage": "Alpha",
-        "technologies": ["Go", "Cobra"],
-        "url": "https://github.com/osmanhadzic/LogSeeker"
+        "company": "Orbicode",
+        "title": "Full Stack Developer (.NET)",
+        "years": "Dec 2020 – Feb 2022, Sarajevo",
+        "points": [
+          "Developed C#/.NET and MS SQL Server services for an education platform adopted by 20+ public high schools.",
+          "Designed REST APIs and database schemas with multi-role access control."
+        ]
       }
     ]
   },
   "skills": {
     "title": "Skills",
-    "icons": [
+    "groups": [
       {
-        "name": "HTML 5",
-        "class": "ri:html5-fill",
-        "level": "95"
+        "name": "Languages",
+        "items": "C#, Go, TypeScript, SQL, Elixir, C++, Python"
       },
       {
-        "name": "CSS 3",
-        "class": "teenyicons:css3-solid",
-        "level": "95"
+        "name": "Backend",
+        "items": ".NET, REST APIs, microservices"
       },
       {
-        "name": "Angular",
-        "class": "mdi:angular",
-        "level": "80"
+        "name": "Messaging",
+        "items": "MQTT, RabbitMQ, VerneMQ"
       },
       {
-        "name": "TypeScript",
-        "class": "teenyicons:typescript-solid",
-        "level": "90"
+        "name": "Databases",
+        "items": "PostgreSQL, TimescaleDB, MS SQL Server"
       },
       {
-        "name": "JavaScript",
-        "class": "teenyicons:javascript-solid",
-        "level": "70"
+        "name": "Frontend",
+        "items": "React, Vue.js, Qt/QML"
       },
       {
-        "name": "Bootstrap",
-        "class": "ri:bootstrap-fill",
-        "level": "85"
-      },
-      {
-        "name": "C#",
-        "class": "devicon-plain:csharp",
-        "level": "65"
-      },
-      {
-        "name": "MySql",
-        "class": "fontisto:mysql",
-        "level": "60"
+        "name": "DevOps",
+        "items": "Docker, CI/CD, Git"
       }
     ]
   },
-  "experience": {
-    "title": "Experience",
-    "experiences": [
-      {
-        "company": "Seco BH d.o.o",
-        "title": "Software Engineer",
-        "years": "02.2022 - present",
-        "mainTech": ".NET,C#,React",
-        "mainTechIcon": "devicon:csharp",
-        "technologies": [
-          "REST API",
-          "JavaScript",
-          "Elixir",
-          "Postgres",
-          "EF Core",
-          ".NET Core"
-        ],
-        "location": "Tuzla, Bosnia and Herzegovina",
-        "description": "Working on various projects, mostly in the field of IoT and web development."
-      },
-      {
-        "company": "Orbicode d.o.o",
-        "title": "Full Stack Developer (.NET)",
-        "years": "12.2020 - 02.2022",
-        "mainTech": "C#/.NET, Vue.js",
-        "mainTechIcon": "devicon:csharp",
-        "technologies": ["Dotnet", "C#", "Vue.js", "JavaScript"],
-        "location": "Sarajevo, Bosnia and Herzegovina",
-        "description": "Working on various projects for school management system."
-      }
-    ]
+  "posts": {
+    "title": "Latest articles",
+    "all": "All articles"
   },
-  "resume": {
-    "title": "Download CV"
-  },
-  "copyright": "Copyright"
+  "contact": {
+    "title": "Let’s talk",
+    "text": "Have a role or a project in .NET or IoT? Email is the fastest way to reach me."
+  }
 }

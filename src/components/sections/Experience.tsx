@@ -1,60 +1,34 @@
-import "react-vertical-timeline-component/style.min.css";
-import "@/icons/register-experience";
-import {
-  VerticalTimeline,
-  VerticalTimelineElement,
-} from "react-vertical-timeline-component";
-import { Icon } from "@iconify/react/dist/offline";
 import { useTranslation } from "react-i18next";
-
-interface BadgeProps {
-  text: string;
-}
-
-const Badge = ({ text }: BadgeProps) => (
-  <span className="rounded-xl bg-yellow px-[5px] py-[2px] text-sm dark:bg-[#919191] dark:text-white">
-    {text}
-  </span>
-);
 
 const Experience = () => {
   const { t } = useTranslation();
 
   return (
-    <section className="bg-yellow px-3 py-10 pb-20 dark:bg-[#494949] md:px-0">
-      <h2 className="py-10 text-center text-xl font-medium uppercase tracking-widest text-white">
-        {t("experience.title")}
-      </h2>
-
-      <VerticalTimeline>
-        {t("experience.experiences", { returnObjects: true }).map((exp) => (
-          <VerticalTimelineElement
-            key={exp.title}
-            date={exp.years}
-            dateClassName="dark:text-white"
-            iconClassName="bg-[#AE944F] text-white dark:bg-[#919191]"
-            icon={<Icon icon={exp.mainTechIcon} />}
-            className="dark:brightness-80 dark:filter"
+    <section id="experience" className="scroll-mt-4 bg-page">
+      <div className="mx-auto max-w-[1120px] px-6 py-[72px]">
+        <h2 className="mb-8 text-[34px] font-bold leading-[1.2]">
+          {t("experience.title")}
+        </h2>
+        {t("experience.jobs", { returnObjects: true }).map((job) => (
+          <article
+            key={job.company}
+            className="flex flex-wrap gap-x-12 gap-y-3 border-t border-ink py-7"
           >
-            <Badge text={exp.mainTech} />
-
-            <h3 className="text-lg font-bold">{exp.title}</h3>
-            <h4 className="text-md font-bold">{exp.company}</h4>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {exp.technologies.map((tech) => (
-                <Badge key={tech} text={tech} />
-              ))}
+            <div className="flex-[1_1_240px]">
+              <h3 className="text-[22px] font-bold leading-[1.3]">
+                {job.company}
+              </h3>
+              <p className="mt-1 font-semibold">{job.title}</p>
+              <p className="mt-1 text-[15px]">{job.years}</p>
             </div>
-            <p className="mt-2 text-sm">
-              {exp.description} - {exp.location}
-            </p>
-          </VerticalTimelineElement>
+            <ul className="flex min-w-0 flex-[3_1_420px] list-disc flex-col gap-2.5 pl-5">
+              {job.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </article>
         ))}
-        <VerticalTimelineElement
-          iconClassName="bg-[#AE944F] text-white dark:bg-[#919191]"
-          icon={<Icon icon="eos-icons:hourglass" />}
-        />
-      </VerticalTimeline>
+      </div>
     </section>
   );
 };

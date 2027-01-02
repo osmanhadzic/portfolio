@@ -1,71 +1,81 @@
 import { useTranslation } from "react-i18next";
+import site from "@/seo/site.json";
 
+const cardClass = "flex min-w-0 flex-col rounded border border-ink p-6 sm:p-7";
 const linkClass =
-  "inline-flex rounded-sm border border-gray-dark px-4 py-2 text-sm font-medium text-gray-dark shadow-card transition-shadow hover:shadow-card-hover dark:border-white dark:text-white";
+  "inline-block py-2.5 font-semibold underline underline-offset-4";
 
 const Projects = () => {
   const { t } = useTranslation();
-  const details = ["audience", "role", "stage"] as const;
 
   return (
-    <section className="bg-yellow px-4 py-10 dark:bg-[#494949] sm:px-6 lg:px-8">
-      <h2 className="mb-10 text-center text-xl font-medium uppercase tracking-widest text-gray-dark dark:text-white">
+    <section
+      id="projects"
+      className="mx-auto max-w-[1120px] scroll-mt-4 px-6 py-[72px]"
+    >
+      <h2 className="mb-8 text-[34px] font-bold leading-[1.2]">
         {t("projects.title")}
       </h2>
-
-      <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
-        {t("projects.projects", { returnObjects: true }).map((project) => (
-          <article
-            key={project.title}
-            className="flex flex-col rounded-sm border border-gray-dark bg-white p-6 text-gray-dark shadow-card dark:border-white dark:bg-gray-dark dark:text-white"
+      <div className="flex flex-wrap items-stretch gap-6">
+        <article className={`${cardClass} flex-[3_1_420px]`}>
+          <h3 className="text-[28px] font-bold leading-[1.2]">AgroNode</h3>
+          <p className="mt-3">{t("projects.agronode.description")}</p>
+          <ol
+            aria-label={t("projects.agronode.path_label")}
+            className="my-6 flex flex-wrap gap-2"
           >
-            <h3 className="mb-2 text-2xl font-semibold">{project.title}</h3>
-            <p className="leading-7">{project.description}</p>
-
-            <dl className="mt-4 space-y-1 text-sm">
-              {details.map((key) => (
-                <div key={key}>
-                  <dt className="inline font-semibold">
-                    {t(`projects.labels.${key}`)}:{" "}
-                  </dt>
-                  <dd className="inline">{project[key]}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <ul
-              aria-label={t("projects.labels.technologies")}
-              className="mt-4 flex flex-wrap gap-2"
-            >
-              {project.technologies.map((tech) => (
+            {t("projects.agronode.path", { returnObjects: true }).map(
+              (step) => (
                 <li
-                  key={tech}
-                  className="rounded-xl bg-yellow px-[5px] py-[2px] text-sm dark:bg-[#919191]"
+                  key={step.name}
+                  className="flex-[1_1_88px] rounded bg-chip px-3 py-2.5 leading-[1.3]"
                 >
-                  {tech}
+                  <strong className="block text-[15px] font-bold">
+                    {step.name}
+                  </strong>
+                  <span className="text-[13px]">{step.does}</span>
                 </li>
-              ))}
-            </ul>
+              ),
+            )}
+          </ol>
+          <p className="mb-6 text-[15px]">
+            <strong className="font-bold">{t("projects.my_role")}</strong>{" "}
+            {t("projects.agronode.role")}
+          </p>
+          <div className="mt-auto flex flex-wrap gap-x-6 gap-y-2">
+            <a
+              href={site.links.agronode}
+              aria-label="AgroNode GitHub"
+              className={linkClass}
+            >
+              GitHub
+            </a>
+            <a href="/blog/greenhouse" className={linkClass}>
+              {t("projects.agronode.article")}
+            </a>
+          </div>
+        </article>
 
-            <div className="mt-auto flex flex-wrap gap-3 pt-6">
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${project.title} GitHub`}
-                className={linkClass}
-              >
-                GitHub
-              </a>
-              {/* A full page load opens the article at the top; <Link> keeps the scroll position. */}
-              {"article" in project && project.article && (
-                <a href={project.article.url} className={linkClass}>
-                  {project.article.title}
-                </a>
-              )}
-            </div>
-          </article>
-        ))}
+        <article className={`${cardClass} flex-[2_1_300px]`}>
+          <h3 className="text-[28px] font-bold leading-[1.2]">LogSeeker</h3>
+          <p className="mt-3">{t("projects.logseeker.description")}</p>
+          <pre className="my-6 whitespace-pre-wrap rounded bg-[#1f1f1f] p-4 text-sm leading-[1.6] text-[#f2ead6] [overflow-wrap:anywhere]">
+            $ ./log-seeker analyze-type-log app.csv ERROR --format csv
+          </pre>
+          <p className="mb-6 text-[15px]">
+            <strong className="font-bold">{t("projects.my_role")}</strong>{" "}
+            {t("projects.logseeker.role")}
+          </p>
+          <div className="mt-auto">
+            <a
+              href={site.links.logseeker}
+              aria-label="LogSeeker GitHub"
+              className={linkClass}
+            >
+              GitHub
+            </a>
+          </div>
+        </article>
       </div>
     </section>
   );

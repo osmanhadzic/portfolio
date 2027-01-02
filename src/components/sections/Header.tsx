@@ -1,16 +1,20 @@
-import { useContext, useEffect, useMemo, useState } from "react";
-import Switch from "react-switch";
+import { useContext } from "react";
 import clsx from "clsx";
 import { useTranslation } from "react-i18next";
-import { Icon } from "@iconify/react/dist/offline";
 import { ThemeContext, ThemeContextInterface } from "@/contexts";
-import { Link } from "react-router-dom";
+import site from "@/seo/site.json";
+
+const languages = [
+  { code: "en", label: "EN" },
+  { code: "bos", label: "BS" },
+] as const;
+
+const sections = ["projects", "experience", "blog", "contact"] as const;
 
 const Header = () => {
   const { darkTheme, toggleTheme } = useContext(
     ThemeContext,
   ) as ThemeContextInterface;
-
   const { t, i18n } = useTranslation();
 
   const setLanguage = (lng: "en" | "bos") => {
@@ -22,136 +26,66 @@ const Header = () => {
     }
   };
 
-  const [TypeAnimationComponent, setTypeAnimationComponent] =
-    useState<React.ComponentType<any> | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    import("react-type-animation")
-      .then((mod) => {
-        if (!cancelled) {
-          setTypeAnimationComponent(() => mod.TypeAnimation);
-        }
-      })
-      .catch(() => {
-        // If the chunk fails to load, keep the fallback text.
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const titles = useMemo(() => {
-    const raw = t("basic_info.titles", { returnObjects: true });
-    return Array.isArray(raw) ? (raw as string[]) : [];
-  }, [t]);
-
-  const typeSequence = useMemo(
-    () => titles.flatMap((title) => [title, 1000]),
-    [titles],
-  );
-
   return (
-    <>
-      <header className="h-[650px] w-[100%] bg-yellow dark:bg-[#494949]">
-        <div className="flex h-full flex-col items-center justify-center gap-5">
-          <div>
-            <Icon
-              className="text-gray-dark"
-              icon="la:laptop-code"
-              style={{
-                height: "100%",
-                fontSize: 150,
-              }}
-            />
+    <header className="bg-page">
+      <div className="mx-auto flex max-w-[1120px] flex-wrap items-center gap-x-7 gap-y-2 px-6 py-4">
+        <a href="#top" className="mr-auto py-2 text-lg font-bold">
+          {site.author}
+        </a>
+        <nav
+          aria-label={t("nav.label")}
+          className="flex flex-wrap gap-x-4 min-[400px]:gap-x-6"
+        >
+          {sections.map((id) => (
+            <a key={id} href={`#${id}`} className="py-2.5 font-medium">
+              {t(`nav.${id}`)}
+            </a>
+          ))}
+        </nav>
+        <div className="flex gap-2">
+          <div
+            role="group"
+            aria-label={t("nav.language")}
+            className="flex overflow-hidden rounded border border-ink"
+          >
+            {languages.map(({ code, label }) => (
+              <button
+                key={code}
+                type="button"
+                aria-pressed={i18n.language === code}
+                onClick={() => setLanguage(code)}
+                className={clsx(
+                  "h-[42px] w-11 text-sm font-semibold focus-visible:![outline-offset:-6px] focus-visible:![outline:2px_solid_currentColor]",
+                  i18n.language === code && "bg-btn text-btn-ink",
+                )}
+              >
+                {label}
+              </button>
+            ))}
           </div>
-
-          <h1 className="text-4xl font-bold text-gray-dark dark:text-white">
-            {t("basic_info.name")}
-          </h1>
-          {TypeAnimationComponent ? (
-            <TypeAnimationComponent
-              sequence={typeSequence}
-              wrapper="span"
-              speed={50}
-              className="text-regular text-2xl text-gray-dark dark:text-white"
-              repeat={Infinity}
-            />
-          ) : (
-            <span className="text-regular text-2xl text-gray-dark dark:text-white">
-              {titles[0] ?? ""}
-            </span>
-          )}
-
-          <Link
-            to="/blog"
-            aria-label="Open blog"
-            className="inline-flex items-center gap-2 rounded border border-gray-dark px-6 py-2 text-gray-dark shadow-card hover:shadow-card-hover dark:border-white dark:text-white"
+          <button
+            type="button"
+            aria-label={t("nav.theme")}
+            aria-pressed={darkTheme}
+            onClick={toggleTheme}
+            className="grid h-11 w-11 place-items-center rounded border border-ink"
           >
-            <Icon icon="la:newspaper" className="text-[20px]" />
-            <span className="font-medium">Blog</span>
-          </Link>
-
-          <a
-            href="/resume"
-            className="inline-flex items-center gap-2 rounded border border-gray-dark px-6 py-2 text-gray-dark shadow-card hover:shadow-card-hover dark:border-white dark:text-white"
-            aria-label="Open resume"
-          >
-            <span className="font-medium">Resume</span>
-          </a>
-
-          <label htmlFor="themeSwitch" className="flex items-center">
-            <span className="sr-only">Toggle dark theme</span>{" "}
-            {/* Screen reader-only label */}
-            <Switch
-              id="themeSwitch"
-              checked={darkTheme}
-              onChange={toggleTheme}
-              offColor="#baaa80"
-              onColor="#353535"
-              className="react-switch mx-auto"
-              width={90}
-              height={40}
-              uncheckedIcon={
-                <Icon
-                  className="ml-5 h-full text-end text-[25px] text-gray-dark"
-                  icon="twemoji:owl"
-                />
-              }
-              checkedIcon={
-                <Icon
-                  className="ml-5 h-full text-end text-[25px] text-gray-dark"
-                  icon="noto-v1:sun-with-face"
-                />
-              }
-            />
-          </label>
+            <svg
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinejoin="round"
+            >
+              <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" />
+            </svg>
+          </button>
         </div>
-      </header>
-
-      <div className="flex justify-center gap-5 bg-yellow pb-2.5 pt-20 dark:bg-[#494949]">
-        <Icon
-          className={clsx(
-            "h-full cursor-pointer text-[50px] text-gray-dark",
-            i18n.language === "en" && "brightness-50",
-          )}
-          icon="twemoji:flag-for-flag-united-kingdom"
-          onClick={() => setLanguage("en")}
-          aria-label="Change language to English" // Accessibility label
-        />
-        <Icon
-          className={clsx(
-            "h-full cursor-pointer text-[50px] text-gray-dark",
-            i18n.language === "bos" && "brightness-50",
-          )}
-          icon="twemoji:flag-for-flag-bosnia-and-herzegovina"
-          onClick={() => setLanguage("bos")}
-          aria-label="Change language to Bosnian" // Accessibility label
-        />
       </div>
-    </>
+    </header>
   );
 };
 

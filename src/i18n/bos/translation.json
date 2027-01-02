@@ -1,149 +1,116 @@
 {
-  "basic_info": {
-    "name": "Osman Hadžić",
-    "titles": ["Software developer"],
-    "socials": [
-      {
-        "title": "LinkedIn",
-        "icon": "mdi:linkedin",
-        "url": "https://www.linkedin.com/in/osman-hadzic-6b595a131/"
-      },
-      {
-        "title": "GitHub",
-        "icon": "mdi:github",
-        "url": "https://github.com/osmanhadzic"
-      }
-    ]
+  "nav": {
+    "label": "Glavni meni",
+    "projects": "Projekti",
+    "experience": "Iskustvo",
+    "blog": "Blog",
+    "contact": "Kontakt",
+    "language": "Jezik",
+    "theme": "Tamna tema"
   },
-  "about_me": {
-    "title": "o meni",
-    "greeting": "Zdravo :)",
-    "content": "Ja sam Osman Hadžić, softverski developer iz Tuzle. Radim sa .NET-om, C#-om i Reactom, uglavnom na IoT i web projektima.\n\nGradim i AgroNode, IoT platformu otvorenog koda za plastenike, i LogSeeker, alat za analizu log fajlova. Na blogu pišem o .NET-u, API-jima, IoT-u i sigurnosti softvera.\n\nVolim jednostavan i jasan kod, jer niko ne želi dešifrovati hijeroglife u 2 ujutro. Kafu pretvaram u kod, mada dio završi na tastaturi. Ako imaš zanimljiv projekat ili samo želiš popričati o tehnologiji, javi se!",
-    "image": "myProfile.jpeg",
-    "tech_stacks": ["devicon:csharp", "devicon:react", "devicon:postgresql"]
+  "hero": {
+    "role": ".NET i IoT softverski developer",
+    "pitch": "Gradim backend i IoT sisteme: SDK-ove za uređaje, MQTT komunikaciju i telemetriju u realnom vremenu. Više od 6 godina radim s C# i .NET-om.",
+    "open": "Otvoren za preseljenje u SAD i rad na daljinu",
+    "resume": "Pogledaj CV",
+    "contact": "Kontaktiraj me",
+    "place": "Tuzla, Bosna i Hercegovina"
   },
   "projects": {
     "title": "Projekti",
-    "labels": {
-      "audience": "Kome služi",
-      "role": "Uloga",
-      "stage": "Faza",
-      "technologies": "Tehnologije"
-    },
-    "projects": [
-      {
-        "title": "AgroNode",
-        "description": "IoT platforma otvorenog koda za praćenje plastenika i farmi. ESP32 uređaji šalju očitanja senzora preko MQTT-a na Go backend, a React dashboard ih prikazuje uživo. Pravila fuzzy logike mogu pokrenuti akcije na drugim uređajima.",
-        "audience": "Uzgajivačima i developerima koji žele pratiti i automatizovati plastenik",
-        "role": "Autor: firmware, backend, frontend i MCP server",
-        "stage": "U aktivnom razvoju",
-        "technologies": [
-          "Go",
-          "React",
-          "TypeScript",
-          "ESP32",
-          "MQTT",
-          "PostgreSQL",
-          "TimescaleDB",
-          ".NET",
-          "Docker"
-        ],
-        "url": "https://github.com/AgroNode/agronode",
-        "article": {
-          "title": "Članak o fuzzy logici",
-          "url": "/blog/greenhouse"
+    "my_role": "Moja uloga:",
+    "agronode": {
+      "description": "Open-source IoT platforma za staklenike. Očitanja senzora stižu uživo, a pravila fuzzy logike mogu pokrenuti akcije na drugim uređajima.",
+      "path_label": "Kako podaci putuju kroz AgroNode",
+      "path": [
+        {
+          "name": "ESP32",
+          "does": "čita senzore"
+        },
+        {
+          "name": "MQTT",
+          "does": "prenosi podatke"
+        },
+        {
+          "name": "Go",
+          "does": "primjenjuje pravila"
+        },
+        {
+          "name": "Timescale",
+          "does": "čuva historiju"
+        },
+        {
+          "name": "React",
+          "does": "prikazuje uživo"
         }
+      ],
+      "role": "autor, od firmwarea i backenda do dashboarda i MCP servera.",
+      "article": "Kako radi fuzzy logika"
+    },
+    "logseeker": {
+      "description": "Komandni alat koji čita log fajlove i filtrira ih po nivou ili periodu.",
+      "role": "autor. Napisan u Go-u."
+    }
+  },
+  "experience": {
+    "title": "Iskustvo",
+    "jobs": [
+      {
+        "company": "Seco BH",
+        "title": "Softverski inženjer",
+        "years": "feb. 2022 – danas, Tuzla",
+        "points": [
+          "Osmislio i razvio produkcijski C#/.NET SDK za IoT uređaje, sa sigurnom registracijom i dvosmjernom MQTT komunikacijom.",
+          "Projektovao distribuirane backend servise za telemetriju u realnom vremenu, uz RabbitMQ i VerneMQ.",
+          "Od nule razvio industrijsku HMI aplikaciju u Qt/QML-u za nadzor mašina."
+        ]
       },
       {
-        "title": "LogSeeker",
-        "description": "Alat za komandnu liniju koji čita log fajlove, broji zapise po nivou i filtrira ih po nivou ili periodu. Podržava četiri standardna formata i vlastite regex obrasce.",
-        "audience": "Developerima i sistem administratorima",
-        "role": "Autor",
-        "stage": "Alfa verzija",
-        "technologies": ["Go", "Cobra"],
-        "url": "https://github.com/osmanhadzic/LogSeeker"
+        "company": "Orbicode",
+        "title": "Full stack developer (.NET)",
+        "years": "dec. 2020 – feb. 2022, Sarajevo",
+        "points": [
+          "Razvijao C#/.NET i MS SQL Server servise za obrazovnu platformu koju koristi više od 20 javnih srednjih škola.",
+          "Projektovao REST API-je i baze podataka s pristupom po ulogama."
+        ]
       }
     ]
   },
   "skills": {
-    "title": "Skills",
-    "icons": [
+    "title": "Vještine",
+    "groups": [
       {
-        "name": "HTML 5",
-        "class": "ri:html5-fill",
-        "level": "95"
+        "name": "Jezici",
+        "items": "C#, Go, TypeScript, SQL, Elixir, C++, Python"
       },
       {
-        "name": "CSS 3",
-        "class": "teenyicons:css3-solid",
-        "level": "95"
+        "name": "Backend",
+        "items": ".NET, REST API, mikroservisi"
       },
       {
-        "name": "Angular",
-        "class": "mdi:angular",
-        "level": "80"
+        "name": "Poruke",
+        "items": "MQTT, RabbitMQ, VerneMQ"
       },
       {
-        "name": "TypeScript",
-        "class": "teenyicons:typescript-solid",
-        "level": "90"
+        "name": "Baze podataka",
+        "items": "PostgreSQL, TimescaleDB, MS SQL Server"
       },
       {
-        "name": "JavaScript",
-        "class": "teenyicons:javascript-solid",
-        "level": "70"
+        "name": "Frontend",
+        "items": "React, Vue.js, Qt/QML"
       },
       {
-        "name": "Bootstrap",
-        "class": "ri:bootstrap-fill",
-        "level": "85"
-      },
-      {
-        "name": "C#",
-        "class": "devicon-plain:csharp",
-        "level": "65"
-      },
-      {
-        "name": "MySql",
-        "class": "fontisto:mysql",
-        "level": "60"
+        "name": "DevOps",
+        "items": "Docker, CI/CD, Git"
       }
     ]
   },
-  "experience": {
-    "title": "Experience",
-    "experiences": [
-      {
-        "company": "Seco BH d.o.o",
-        "title": "Softverski inženjer",
-        "years": "02.2022 - sada",
-        "mainTech": ".NET,C#,React",
-        "mainTechIcon": "devicon:csharp",
-        "technologies": [
-          "REST API",
-          "JavaScript",
-          "Elixir",
-          "Postgres",
-          "EF Core",
-          ".NET Core"
-        ],
-        "location": "Tuzla, Bosna i Hercegovina",
-        "description": "Rad na raznim projektima, uglavnom u oblasti IoT i web razvoja."
-      },
-      {
-        "company": "Orbicode d.o.o",
-        "title": "Full Stack Developer (.NET)",
-        "years": "12.2020 - 02.2022",
-        "mainTech": "C#/.NET, Vue.js",
-        "mainTechIcon": "devicon:csharp",
-        "technologies": ["Dotnet", "C#", "Vue.js", "JavaScript", "SQL"],
-        "location": "Sarajevo, Bosna i Hercegovina",
-        "description": "Rad na raznim projektima za sistem upravljanja školama."
-      }
-    ]
+  "posts": {
+    "title": "Najnoviji članci",
+    "all": "Svi članci"
   },
-  "resume": {
-    "title": "Preuzmi CV"
-  },
-  "copyright": "Copyright"
+  "contact": {
+    "title": "Javi se",
+    "text": "Imaš posao ili projekat u .NET-u ili IoT-u? Najbrže me dobiješ emailom."
+  }
 }

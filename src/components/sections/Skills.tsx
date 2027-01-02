@@ -1,32 +1,30 @@
-import "@/icons/register-skills";
-import { Icon } from "@iconify/react/dist/offline";
 import { useTranslation } from "react-i18next";
 
 const Skills = () => {
   const { t } = useTranslation();
 
   return (
-    <section className="bg-[#1f1f1f] px-3 py-5 pb-20 md:px-0">
-      <h2 className="py-10 text-center text-xl font-medium uppercase tracking-widest text-white">
-        {t("skills.title")}
-      </h2>
-
-      <ul className="flex flex-wrap justify-center gap-4">
-        {t("skills.icons", { returnObjects: true }).map((skill) => (
-          <li
-            key={skill.name}
-            className="flex h-[84px] w-[100px] flex-col items-center justify-center rounded-[8px] bg-[#2A2929] p-[5x] text-white"
-          >
-            <Icon
-              icon={skill.class}
-              className="mx-auto"
-              width="39.6px"
-              height="39.5px"
-            />
-            <p className="mt-3 text-center text-xs">{skill.name}</p>
-          </li>
-        ))}
-      </ul>
+    <section className="bg-[#1f1f1f] text-white">
+      <div className="mx-auto max-w-[1120px] px-6 py-16">
+        <h2 className="mb-6 text-[34px] font-bold leading-[1.2]">
+          {t("skills.title")}
+        </h2>
+        <dl>
+          {t("skills.groups", { returnObjects: true }).map((group) => (
+            <div
+              key={group.name}
+              className="flex flex-wrap gap-x-12 gap-y-0.5 border-t border-[#5a5a5a] py-3.5"
+            >
+              <dt className="flex-[1_1_200px] font-semibold text-yellow">
+                {group.name}
+              </dt>
+              <dd className="min-w-0 flex-[3_1_420px] text-lg">
+                {group.items}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 };
